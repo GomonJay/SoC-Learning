@@ -1,0 +1,16 @@
+{
+  "head": {"text": "CONTROL · zero-wait write and read (ns)"},
+  "signal": [
+    {"name": "Phase", "wave": "2.3.2.4.", "data": ["Setup 45", "Write 55", "Setup 65", "Read 75"]},
+    {"name": "PCLK", "wave": "n...", "period": 2},
+    {"name": "PSEL", "wave": "1......."},
+    {"name": "PENABLE", "wave": "0.1.0.1."},
+    {"name": "PREADY", "wave": "0.1.0.1."},
+    {"name": "PADDR", "wave": "2.......", "data": ["0x00"]},
+    {"name": "PWRITE", "wave": "1...0..."},
+    {"name": "PWDATA", "wave": "3...x...", "data": ["0x00000003"]},
+    {"name": "PRDATA", "wave": "x...4...", "data": ["0x00000001"]},
+    {"name": "start_o", "wave": "0..1.0.."}
+  ],
+  "config": {"hscale": 1}
+}

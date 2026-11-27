@@ -1,0 +1,16 @@
+{
+  "head": {"text": "CONFIG · two wait cycles per transfer (ns)"},
+  "signal": [
+    {"name": "Phase", "wave": "2.5.5.3.2.5.5.4.", "data": ["Setup 125", "Wait 135", "Wait 145", "Write 155", "Setup 165", "Wait 175", "Wait 185", "Read 195"]},
+    {"name": "PCLK", "wave": "n.......", "period": 2},
+    {"name": "PSEL", "wave": "1..............."},
+    {"name": "PENABLE", "wave": "0.1.....0.1....."},
+    {"name": "PREADY", "wave": "0....1..0....1.."},
+    {"name": "PADDR", "wave": "2...............", "data": ["0x08"]},
+    {"name": "PWRITE", "wave": "1.......0......."},
+    {"name": "PWDATA", "wave": "3.......x.......", "data": ["0x12345678"]},
+    {"name": "PRDATA", "wave": "x.......4.......", "data": ["0x12345678"]},
+    {"name": "config_o", "wave": "2......3........", "data": ["0x00000000", "0x12345678"]}
+  ],
+  "config": {"hscale": 1}
+}

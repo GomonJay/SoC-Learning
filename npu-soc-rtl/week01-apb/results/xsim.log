@@ -1,0 +1,15 @@
+Vivado XSim 2026.1
+
+t=35 ns RD addr=00000000 wait=0 err=0 data=00000000
+t=55 ns WR addr=00000000 wait=0 err=0 data=00000003
+t=75 ns RD addr=00000000 wait=0 err=0 data=00000001
+t=95 ns RD addr=00000004 wait=0 err=0 data=00000000
+t=115 ns RD addr=00000004 wait=0 err=0 data=00000001
+t=155 ns WR addr=00000008 wait=2 err=0 data=12345678
+t=195 ns RD addr=00000008 wait=2 err=0 data=12345678
+t=215 ns WR addr=00000004 wait=0 err=1 data=ffffffff
+t=235 ns WR addr=00000009 wait=0 err=1 data=ffffffff
+t=255 ns RD addr=00000010 wait=0 err=1 data=00000000
+t=275 ns WR addr=00000000 wait=0 err=0 data=00000000
+t=295 ns RD addr=00000000 wait=0 err=0 data=00000000
+PASS: 12 APB transfers checked
