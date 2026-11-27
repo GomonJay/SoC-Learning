@@ -75,6 +75,8 @@ xsim apb_week1.wdb -gui -view apb_week1.wcfg
 第一次打开波形，点 **Zoom Fit**，再放大 40～60 ns。先看 `pclk`、`psel`、`penable` 和 `pready`。40～50 ns 是 Setup，50～60 ns 是 Access，55 ns 上升沿完成 `CONTROL` 写入。接着看 `pwdata=0x00000003` 和 55 ns 后的 `start_o` 脉冲。
 
 
+如果 `busy_i` 始终为 `Z`，寄存器输出一直是 `X`，检查 **Settings → Simulation → Simulation top module name**。应设为 `tb_apb_npu_regs`。关闭当前仿真后重跑，在 **Scopes** 确认顶层是 `tb_apb_npu_regs`，其下有 `dut`。原版仿真在 306 ns 打印 `PASS: 12 APB transfers checked` 并结束。 [AMD Vivado 仿真设置](https://docs.amd.com/r/2026.1-English/ug900-vivado-logic-simulation/Using-Simulation-Settings)
+
 ### 用 Icarus Verilog 运行
 
 在 `week01-apb` 目录用 Icarus Verilog 运行以下命令。`iverilog` 和 `vvp` 可放在 `PATH`，也可用各自的完整路径。 [Icarus Verilog 安装文档](https://steveicarus.github.io/iverilog/usage/installation.html)
@@ -109,3 +111,5 @@ PASS: 12 APB transfers checked
 | 可选 1～2 小时 | 试着制造提前写入的 bug，观察哪条检查先报错，再恢复并重跑 | 一条失败信息和对应原因 |
 
 第一次学习先做一道题。保留 `CONFIG` 写的 Setup 采样沿在 125 ns，把设计改成只等待一拍。写出每个上升沿采样到的 `PSEL/PENABLE/PREADY`，并预测 `config_o` 的更新时刻。将答案、实际用时和仿真结果填入 [学习路线与进度](../README.md)。
+
+[返回第一月计划](../MONTH01.md)

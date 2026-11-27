@@ -13,18 +13,22 @@
 
 ## 本月进度
 
+[第一月完整计划](MONTH01.md)包含四周时间分配、Vivado 实验和验收清单。
+
 | 周次 | 课题 | 学习者状态 | 实际用时 |
 | --- | --- | --- | --- |
 | W1 | [APB3 与 NPU 寄存器块](week01-apb/README.md) | 已开课，待实操与验收 | 待记录 |
-| W2 | AXI4-Lite | 待开始 | — |
-| W3 | AXI4 | 待开始 | — |
-| W4 | AXI4-Stream | 待开始 | — |
+| W2 | [AXI4-Lite](week02-axi4-lite/README.md) | 待开始 | — |
+| W3 | [AXI4](week03-axi4/README.md) | 待开始 | — |
+| W4 | [AXI4-Stream](week04-axi4-stream/README.md) | 待开始 | — |
 
 ### W1 验收记录
 
 2026-11-25 开始。课程基准使用 Icarus Verilog 12.0 编译并通过 12 笔自检传输。两张时序图已与仿真 VCD 对照。当前用时与掌握度待学习者反馈。 [基准日志](week01-apb/results/iverilog.log) · [仿真波形](week01-apb/waves/apb.vcd)
 
 2026-11-26 切换到 Vivado 2026.1 XSim，基准仍通过 12 笔。学习顺序是先在 Vivado 里辨认无等待的 `CONTROL` 写入和完成沿，后续再看 `CONFIG` 等待。 [Vivado 操作步骤](week01-apb/README.md#用-vivado-xsim-看波形) · [XSim 日志](week01-apb/results/xsim.log)
+
+2026-11-27 根据仿真日志定位到 Behavioral Simulation 启动了 RTL 顶层。相同源码改用 Testbench 顶层复跑，12 笔自检通过。学习者工程待切换顶层并重跑。
 
 - [ ] 能手画无等待和两拍等待的 APB 传输，逐拍标注 `PSEL/PENABLE/PREADY` 和完成沿。
 - [ ] 独立跑通自检仿真，说明等待期间 `config_o` 的值，以及它在哪个边沿更新。
