@@ -2,6 +2,30 @@
 
 从 DMA 读取张量的角度学习 AXI4。实践做一个小型读请求器，对接 TB 中的内存响应模型，用同一份数据检查地址、拍计数和反压。写通道先读规范和画波形。
 
+## 先跑通基准实验
+
+- [SystemVerilog RTL](axi4_read_burst.sv) · [自检 Testbench](tb_axi4_read_burst.sv)
+- [Vivado XSim 日志](results/xsim.log) · [Icarus Verilog 日志](results/iverilog.log)
+- [完整 VCD](waves/axi4.vcd) · [WaveJSON](waves/read-burst-timing.json) · [Vivado 波形布局](vivado/axi4.wcfg)
+
+在 Vivado RTL 项目中，把 **axi4_read_burst.sv** 加入 **Design Sources**，把 **tb_axi4_read_burst.sv** 加入 **Simulation Sources**，并把 **tb_axi4_read_burst** 设为仿真顶层。运行 **Run Behavioral Simulation**，点 **Run All** 后在控制台找 `PASS`。应能在 **Scopes** 看到 Testbench 和它下面的 `dut`。若波形一直是 `X/Z`，先对照 [APB 的仿真顶层排查](../week01-apb/README.md#用-vivado-xsim-看波形)。
+
+也可以在已配置 Vivado 命令行环境的 Windows PowerShell 中，从本周目录运行。工作路径使用英文。
+
+```powershell
+xvlog -sv axi4_read_burst.sv tb_axi4_read_burst.sv
+xelab -debug typical -s axi4 work.tb_axi4_read_burst
+xsim axi4 -tclbatch vivado/run.tcl -wdb vivado/axi4.wdb
+Set-Location vivado
+xsim axi4.wdb -gui -view axi4.wcfg
+```
+
+### 从实测波形看一笔传输
+
+![从基准仿真 VCD 提取的时序图](waves/read-burst-timing.svg)
+
+这是从 `0x0FF0` 发起的四拍读取。85 ns、95 ns 因 `ARREADY=0` 保持地址，105 ns 完成 AR 握手。四个实际接收 R 拍的上升沿为 **115、125、155、185 ns**。第三拍和尾拍都被下游阻塞了两个上升沿，拍计数保持。185 ns 接收尾拍，`done_o` 随后拉高一拍。基准自检覆盖 **8 个用例**，包含末拍错误和 `RLAST` 错位。
+
 ## 理论与手画波形｜2 小时
 
 - 画一笔 `AR → R` 四拍读。在 `ARREADY=0` 和第三拍 `RREADY=0` 时画出稳定区间，标记真正被接收的四个 R 握手与最后一拍 `RLAST`。
@@ -10,13 +34,13 @@
 
 ## SystemVerilog 设计｜2 小时
 
-建议模块名 `axi4_read_burst`。基础范围是单时钟、32 位对齐、固定 ID、一次仅一笔在途，支持 1 拍和 4 拍 INCR 读取。请求接受后保存地址与长度，AR 在握手前保持。检查本地请求的对齐和 4 KiB 边界，非法请求在本地报告错误。合法请求的数据送给一个带 `valid/ready` 的下游，允许 R 通道在下游有接收能力时握手。
+本例模块名 `axi4_read_burst`。基础范围是单时钟、32 位对齐、固定 ID、一次仅一笔在途，支持 1 拍和 4 拍 INCR 读取。请求接受后保存地址与长度，AR 在握手前保持。检查本地请求的对齐和 4 KiB 边界，非法请求在本地报告错误。合法请求的数据送给一个带 `valid/ready` 的下游，允许 R 通道在下游有接收能力时握手。
 
-只在 `RVALID && RREADY` 时推进拍计数。每次 R 握手都核对 `RLAST` 是否与拍计数一致，接收最后一拍后报告完成。若收到错误的 `RRESP`，记下事务失败并继续接收剩余 R 拍，最终向调用方报告错误。测试环境模型按合法的 AXI 帧长度响应。
+只在 `RVALID && RREADY` 时推进拍计数。每次 R 握手都核对 `RLAST` 是否与拍计数一致，接收最后一拍后报告完成。若收到错误的 `RRESP`，记下事务失败并继续接收剩余 R 拍，最终向调用方报告错误。请求端使用 `req_valid_i/req_ready_o`，`req_four_beats_i` 决定长度。每个已握手的 R 拍都会送到下游，包括错误拍；事务状态由同时有效的 `done_o/error_o` 报告。TB 对错位 `RLAST` 保持约定的拍数以验证检测逻辑。与完整 AXI4 IP 连接时，读地址可选属性由集成封装按目标接口绑定，源 RTL 专注于练习所需的读通道。
 
 ## 自检 TB 与 Vivado｜2 小时
 
-仿真顶层建议命名 `tb_axi4_read_burst`。用小数组或按地址生成确定值的函数模拟内存，驱动 `ARREADY` 和 R 通道。用测试端的队列或计数器比较实际接收顺序。
+仿真顶层为 `tb_axi4_read_burst`。用小数组或按地址生成确定值的函数模拟内存，驱动 `ARREADY` 和 R 通道。用测试端的队列或计数器比较实际接收顺序。
 
 | 用例 | 检查 |
 | --- | --- |

@@ -2,6 +2,30 @@
 
 做一个 AXI4-Stream 单拍弹性缓冲，用来连接 NPU 里的数据生产者和计算单元。读懂一拍数据什么时候入缓冲、什么时候出缓冲，以及包尾在反压下如何保存。
 
+## 先跑通基准实验
+
+- [SystemVerilog RTL](axis_elastic_buffer.sv) · [自检 Testbench](tb_axis_elastic_buffer.sv)
+- [Vivado XSim 日志](results/xsim.log) · [Icarus Verilog 日志](results/iverilog.log)
+- [完整 VCD](waves/axis.vcd) · [WaveJSON](waves/packet-tail-timing.json) · [Vivado 波形布局](vivado/axis.wcfg)
+
+在 Vivado RTL 项目中，把 **axis_elastic_buffer.sv** 加入 **Design Sources**，把 **tb_axis_elastic_buffer.sv** 加入 **Simulation Sources**，并把 **tb_axis_elastic_buffer** 设为仿真顶层。运行 **Run Behavioral Simulation**，点 **Run All** 后在控制台找 `PASS`。应能在 **Scopes** 看到 Testbench 和它下面的 `dut`。若波形一直是 `X/Z`，先对照 [APB 的仿真顶层排查](../week01-apb/README.md#用-vivado-xsim-看波形)。
+
+也可以在已配置 Vivado 命令行环境的 Windows PowerShell 中，从本周目录运行。工作路径使用英文。
+
+```powershell
+xvlog -sv axis_elastic_buffer.sv tb_axis_elastic_buffer.sv
+xelab -debug typical -s axis work.tb_axis_elastic_buffer
+xsim axis -tclbatch vivado/run.tcl -wdb vivado/axis.wdb
+Set-Location vivado
+xsim axis.wdb -gui -view axis.wcfg
+```
+
+### 从实测波形看一笔传输
+
+![从基准仿真 VCD 提取的时序图](waves/packet-tail-timing.svg)
+
+10 字节包的尾拍在 125 ns 进入缓冲，135 ns、145 ns 的上升沿遇到下游反压。这两拍里输出的 `TDATA`、`TKEEP=0011`、`TLAST=1` 都保持。155 ns 交付包尾，同时接收下一个包的第一拍；下一拍在 165 ns 输出。基准自检通过 **8 拍、4 个包**，也检查了连续输入时每拍出队的情况。
+
 ## 理论与手画波形｜2 小时
 
 - 画 `TVALID` 先到、`TREADY` 先到、输出停顿三种时序。双方在 `ACLK` 上升沿同时看到 `TVALID && TREADY` 时，传输一拍。发送端已有数据时应能在 `TREADY=0` 时置位 `TVALID`，并保持 `TVALID` 和有效负载到握手。
@@ -9,11 +33,11 @@
 
 ## SystemVerilog 设计｜2 小时
 
-建议模块名 `axis_elastic_buffer`，单时钟，缓冲一拍 32 位数据与对应的 `TKEEP/TLAST`。复位清空缓冲。输出有效而下游未准备好时，保持 `m_axis_tvalid` 和所有输出负载。缓冲为空或本拍输出会被接收时，允许上游发送；同拍出队和入队时留下新数据。这个基本设计有一条从下游 READY 到上游 READY 的组合路径，留到后续流水线与时序课分析。
+本例模块名 `axis_elastic_buffer`，单时钟，缓冲一拍 32 位数据与对应的 `TKEEP/TLAST`。复位清空缓冲。输出有效而下游未准备好时，保持 `m_axis_tvalid` 和所有输出负载。缓冲为空或本拍输出会被接收时，允许上游发送；同拍出队和入队时留下新数据。这个基本设计有一条从下游 READY 到上游 READY 的组合路径，留到后续流水线与时序课分析。
 
 ## 自检 TB 与 Vivado｜2 小时
 
-仿真顶层建议命名 `tb_axis_elastic_buffer`。用期望队列保存每个已进入缓冲的 `{TDATA,TKEEP,TLAST}`，每次输出握手按顺序比较并出队。
+仿真顶层为 `tb_axis_elastic_buffer`。用期望队列保存每个已进入缓冲的 `{TDATA,TKEEP,TLAST}`，每次输出握手按顺序比较并出队。
 
 | 用例 | 检查 |
 | --- | --- |

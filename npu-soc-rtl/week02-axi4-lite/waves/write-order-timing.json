@@ -1,0 +1,60 @@
+{
+  "head": {
+    "text": "AXI4-Lite | W before AW with stalled response"
+  },
+  "signal": [
+    {
+      "name": "Edge (ns)",
+      "wave": "2.2.2.2.2.2.2.",
+      "data": [
+        "195",
+        "205",
+        "215",
+        "225",
+        "235",
+        "245",
+        "255"
+      ]
+    },
+    {
+      "name": "aclk",
+      "wave": "n......",
+      "period": 2
+    },
+    {
+      "name": "wvalid",
+      "wave": "1.0..........."
+    },
+    {
+      "name": "wready",
+      "wave": "10...........1"
+    },
+    {
+      "name": "awvalid",
+      "wave": "0...1.0......."
+    },
+    {
+      "name": "awready",
+      "wave": "1....0.......1"
+    },
+    {
+      "name": "write_commit",
+      "wave": "0....1.0......"
+    },
+    {
+      "name": "start_o",
+      "wave": "0......1.0...."
+    },
+    {
+      "name": "bvalid",
+      "wave": "0......1.....0"
+    },
+    {
+      "name": "bready",
+      "wave": "0...........1."
+    }
+  ],
+  "config": {
+    "hscale": 1
+  }
+}

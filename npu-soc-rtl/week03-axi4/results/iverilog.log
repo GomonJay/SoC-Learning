@@ -1,0 +1,11 @@
+Icarus Verilog 12.0
+
+CASE: one beat, ending at 4 KiB boundary
+CASE: four beats at 0x0FF0 with AR delay and R backpressure
+CASE: four beats at 0x0FF4 cross 4 KiB boundary
+CASE: unaligned local address
+CASE: mid-burst SLVERR, remaining beats drained
+CASE: last-beat SLVERR reported on completion
+CASE: unexpected early RLAST detected
+CASE: missing final RLAST detected
+PASS: all AXI4 read burst checks

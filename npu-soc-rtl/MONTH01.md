@@ -14,7 +14,7 @@
 1. 把 RTL 加入 **Design Sources**，把 TB 加入 **Simulation Sources**。在 **Simulation Settings** 检查 **Simulation top module name** 指向本周 TB 的模块名。
 2. 运行 **Run Behavioral Simulation**。先检查控制台的通过或失败信息，再到 **Scopes** 核对 TB 顶层及其下的 DUT。
 3. 用 XSim 波形先找时钟、复位、握手，再检查地址、数据、计数器或状态。若输入整段显示 `Z`，先排查顶层和端口连线。 [AMD Vivado 仿真设置](https://docs.amd.com/r/2026.1-English/ug900-vivado-logic-simulation/Using-Simulation-Settings)
-4. 每周保留一段最能说明问题的波形、一次自检日志，以及一句对失败原因或传输时机的解释。RTL 与 TB 可按各周建议模块名建立。
+4. 每周保留一段最能说明问题的波形、一次自检日志，以及一句对失败原因或传输时机的解释。四周目录均附基准 RTL、TB、实际波形和 Vivado 仿真记录。先运行基准，再按验收清单修改。
 
 W1 从无等待的 `CONTROL` 写入开始。在原版仿真中先比较 45 ns 的 Setup 和 55 ns 的完成沿，再看 135 ns、145 ns 的等待和 155 ns 的写入。读懂基准之后，再把 `CONFIG` 改成一拍等待并同时修改 TB 的预期。第一次进 Vivado 若看到全 `X/Z`，用 [W1 的顶层检查步骤](week01-apb/README.md#用-vivado-xsim-看波形) 排查。
 
@@ -30,8 +30,8 @@ W1 从无等待的 `CONTROL` 写入开始。在原版仿真中先比较 45 ns �
 | 周次 | 实际用时 | 自检证据 | 波形或卡点 | 状态 |
 | --- | --- | --- | --- | --- |
 | W1 | 待记录 | [XSim 课程基准](week01-apb/results/xsim.log) | 已定位仿真顶层配置问题，个人工程待重跑 | 进行中 |
-| W2 | 待记录 | 待提交 | 待记录 | 待开始 |
-| W3 | 待记录 | 待提交 | 待记录 | 待开始 |
-| W4 | 待记录 | 待提交 | 待记录 | 待开始 |
+| W2 | 待记录 | [XSim 课程基准](week02-axi4-lite/results/xsim.log) | 待记录 | 待开始 |
+| W3 | 待记录 | [XSim 课程基准](week03-axi4/results/xsim.log) | 待记录 | 待开始 |
+| W4 | 待记录 | [XSim 课程基准](week04-axi4-stream/results/xsim.log) | 待记录 | 待开始 |
 
 [返回六个月路线与总进度](README.md)

@@ -1,0 +1,6 @@
+Icarus Verilog 12.0
+
+CASE: reset starts empty
+CASE: full rate, four output beats and three simultaneous accepts/deliveries
+CASE: 10-byte packet tail held for two stalled edges; 4-byte next packet passed
+PASS: 8 AXI4-Stream beats across 4 packets

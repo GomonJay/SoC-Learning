@@ -1,0 +1,11 @@
+Vivado XSim 2026.1
+
+CASE: reset CONTROL/CONFIG readback
+CASE: STATUS busy snapshots and R backpressure
+CASE: AW-first write to CONFIG
+CASE: W-first CONTROL with B backpressure: W=195 ns AW=215 ns commit=225 ns B=255 ns
+CASE: simultaneous AW/W and CONFIG byte merge
+CASE: zero CONFIG strobe and masked CONTROL side effects
+CASE: SLVERR for read-only, unaligned and unmapped accesses
+CASE: same-edge read snapshot returns the old CONFIG value
+PASS: AXI4-Lite: 8 writes, 11 reads, 1 start pulse

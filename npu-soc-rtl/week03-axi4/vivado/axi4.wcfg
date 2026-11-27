@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="axi4.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_axi4_read_burst" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+   </zoom_setting>
+   <column_width_setting>
+   </column_width_setting>
+   <WVObjectSize size="19" />
+   <wvobject fp_name="/tb_axi4_read_burst/aclk" type="logic">
+      <obj_property name="ElementShortName">aclk</obj_property>
+      <obj_property name="ObjectShortName">aclk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/aresetn" type="logic">
+      <obj_property name="ElementShortName">aresetn</obj_property>
+      <obj_property name="ObjectShortName">aresetn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/req_valid_i" type="logic">
+      <obj_property name="ElementShortName">req_valid_i</obj_property>
+      <obj_property name="ObjectShortName">req_valid_i</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/req_ready_o" type="logic">
+      <obj_property name="ElementShortName">req_ready_o</obj_property>
+      <obj_property name="ObjectShortName">req_ready_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_arvalid" type="logic">
+      <obj_property name="ElementShortName">m_axi_arvalid</obj_property>
+      <obj_property name="ObjectShortName">m_axi_arvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_arready" type="logic">
+      <obj_property name="ElementShortName">m_axi_arready</obj_property>
+      <obj_property name="ObjectShortName">m_axi_arready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_araddr" type="array">
+      <obj_property name="ElementShortName">m_axi_araddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axi_araddr[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_arlen" type="array">
+      <obj_property name="ElementShortName">m_axi_arlen[7:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axi_arlen[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_rvalid" type="logic">
+      <obj_property name="ElementShortName">m_axi_rvalid</obj_property>
+      <obj_property name="ObjectShortName">m_axi_rvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_rready" type="logic">
+      <obj_property name="ElementShortName">m_axi_rready</obj_property>
+      <obj_property name="ObjectShortName">m_axi_rready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_rdata" type="array">
+      <obj_property name="ElementShortName">m_axi_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axi_rdata[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_rresp" type="array">
+      <obj_property name="ElementShortName">m_axi_rresp[1:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axi_rresp[1:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/m_axi_rlast" type="logic">
+      <obj_property name="ElementShortName">m_axi_rlast</obj_property>
+      <obj_property name="ObjectShortName">m_axi_rlast</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/dut/beat_index_q" type="array">
+      <obj_property name="ElementShortName">beat_index_q[1:0]</obj_property>
+      <obj_property name="ObjectShortName">beat_index_q[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/data_valid_o" type="logic">
+      <obj_property name="ElementShortName">data_valid_o</obj_property>
+      <obj_property name="ObjectShortName">data_valid_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/data_ready_i" type="logic">
+      <obj_property name="ElementShortName">data_ready_i</obj_property>
+      <obj_property name="ObjectShortName">data_ready_i</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/data_last_o" type="logic">
+      <obj_property name="ElementShortName">data_last_o</obj_property>
+      <obj_property name="ObjectShortName">data_last_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/done_o" type="logic">
+      <obj_property name="ElementShortName">done_o</obj_property>
+      <obj_property name="ObjectShortName">done_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_axi4_read_burst/error_o" type="logic">
+      <obj_property name="ElementShortName">error_o</obj_property>
+      <obj_property name="ObjectShortName">error_o</obj_property>
+   </wvobject>
+</wave_config>
