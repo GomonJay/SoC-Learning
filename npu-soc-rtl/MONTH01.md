@@ -16,7 +16,7 @@
 3. 用 XSim 波形先找时钟、复位、握手，再检查地址、数据、计数器或状态。若输入整段显示 `Z`，先排查顶层和端口连线。 [AMD Vivado 仿真设置](https://docs.amd.com/r/2026.1-English/ug900-vivado-logic-simulation/Using-Simulation-Settings)
 4. 每周保留一段最能说明问题的波形、一次自检日志，以及一句对失败原因或传输时机的解释。四周目录均附基准 RTL、TB、实际波形和 Vivado 仿真记录。先运行基准，再按验收清单修改。
 
-W1 从无等待的 `CONTROL` 写入开始。在原版仿真中先比较 45 ns 的 Setup 和 55 ns 的完成沿，再看 135 ns、145 ns 的等待和 155 ns 的写入。读懂基准之后，再把 `CONFIG` 改成一拍等待并同时修改 TB 的预期。第一次进 Vivado 若看到全 `X/Z`，用 [W1 的顶层检查步骤](week01-apb/README.md#用-vivado-xsim-看波形) 排查。
+W1 先读 [APB 信号入门](week01-apb/APB-SIGNALS.md)，再从无等待的 `CONTROL` 写入开始。在原版仿真中先比较 45 ns 的 Setup 和 55 ns 的完成沿，再看 135 ns、145 ns 的等待和 155 ns 的写入。读懂基准之后，再把 `CONFIG` 改成一拍等待并同时修改 TB 的预期。第一次进 Vivado 若看到全 `X/Z`，用 [W1 的顶层检查步骤](week01-apb/README.md#用-vivado-xsim-看波形) 排查。
 
 ## 月末验收
 
