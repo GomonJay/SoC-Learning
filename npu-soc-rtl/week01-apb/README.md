@@ -26,6 +26,14 @@ CPU 可以通过总线给 NPU 写配置、发启动命令、读状态。本周�
 
 参阅 Arm 规范 §3.1 写、§3.3 读、§3.4 错误响应、§4.1 状态转换。APB3 引入 `PREADY` 与 `PSLVERR`，APB4 加入 `PSTRB` 和 `PPROT`。本练习采用 APB3 的整字访问。 [Arm AMBA APB Protocol Specification（IHI 0024E）](https://documentation-service.arm.com/static/63fe2c1356ea36189d4e79f3)
 
+### APB4 和 APB5 什么时候学
+
+第一周先学 APB3。看波形时，先能指出哪一拍是 Setup、哪几拍在等待、哪个上升沿完成传输。APB4 和 APB5 的扩展功能按下面的顺序补。
+
+- **APB4 的 `PSTRB` 优先补。** 32 位总线上，`PSTRB=4'b0001` 只写最低字节。先记住按字节写入的概念，第二周学 AXI4-Lite 的 `WSTRB` 时会动手验证。
+- **APB4 的 `PPROT` 遇到权限需求时再学。** 它携带访问保护属性。涉及安全域、特权访问或互连权限检查时，再结合接口规格深入。
+- **APB5 等项目需要时再学。** 对接带低功耗唤醒、用户自定义属性或接口奇偶校验的 IP 时，再查相应信号和时序。
+
 ## 2. 波形｜对照读写和两拍等待
 
 ![CONTROL 无等待写读](waves/control-timing.svg)
