@@ -48,7 +48,7 @@ APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和�
 
 先看图中的三个控制信号，再看下面的数据。表中的 `PREADY=0` 是本实验在 Setup 的实现取值。
 
-![CONTROL 的无等待写和背靠背读](waves/control-timing.svg)
+![CONTROL 的无等待写和背靠背读](single-peripheral/waves/control-timing.svg)
 
 | 上升沿 | `PSEL/PENABLE/PREADY` | `PADDR` 和方向 | 结果 |
 | --- | --- | --- | --- |
@@ -59,9 +59,9 @@ APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和�
 
 ### CONFIG 两拍等待后读回
 
-在 [CONFIG 时序图](waves/config-timing.svg) 找 **165 ns**。这是对 `0x08` 的读 Setup。**175 ns** 与 **185 ns** 都是 `PSEL=1`、`PENABLE=1`、`PREADY=0`，因此请求方维持 `PADDR=0x08` 和 `PWRITE=0`。185 ns 沿后计数归零，`PREADY` 升高。**195 ns** 才采样 `PRDATA=0x12345678`。这笔读从 Setup 到完成，经历一拍 Setup、两拍等待和一拍完成。
+在 [CONFIG 时序图](single-peripheral/waves/config-timing.svg) 找 **165 ns**。这是对 `0x08` 的读 Setup。**175 ns** 与 **185 ns** 都是 `PSEL=1`、`PENABLE=1`、`PREADY=0`，因此请求方维持 `PADDR=0x08` 和 `PWRITE=0`。185 ns 沿后计数归零，`PREADY` 升高。**195 ns** 才采样 `PRDATA=0x12345678`。这笔读从 Setup 到完成，经历一拍 Setup、两拍等待和一拍完成。
 
-再用 [XSim 日志](results/xsim.log) 找 **215 ns** 的 STATUS 写入。此时 `PREADY=1`、`PSLVERR=1`，这是**已完成的错误访问**。比较 175 ns 的等待和 215 ns 的错误，就能区分这两个返回信号。
+再用 [XSim 日志](single-peripheral/results/xsim.log) 找 **215 ns** 的 STATUS 写入。此时 `PREADY=1`、`PSLVERR=1`，这是**已完成的错误访问**。比较 175 ns 的等待和 215 ns 的错误，就能区分这两个返回信号。
 
 ## APB4、APB5 增加的信号
 
@@ -95,4 +95,4 @@ APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和�
 
 </details>
 
-[继续第一周实验](README.md) · [查看第一月计划](../MONTH01.md)
+[继续单外设实验](single-peripheral/README.md) · [查看第一月计划](../MONTH01.md)

@@ -1,6 +1,6 @@
 # 第 1 周进阶 · APB3 四外设
 
-这个实验在上游 APB 和四个外设之间放一个地址译码与响应选择模块。A、B、C、D 都复用之前的 [APB3 寄存器块](../apb_npu_regs.sv)，各实例分别维护自己的状态。先认地址区间，再顺着片选找到一个外设，最后追踪这次访问的响应返回哪里。
+这个实验在上游 APB 和四个外设之间放一个地址译码与响应选择模块。A、B、C、D 都复用之前的 [APB3 寄存器块](../rtl/apb_npu_regs.sv)，各实例分别维护自己的状态。先认地址区间，再顺着片选找到一个外设，最后追踪这次访问的响应返回哪里。
 
 ```text
                           ┌── PSEL[0] ──> A · apb_npu_regs ──┐
@@ -42,7 +42,7 @@
 
 把三个 RTL 文件加入 Vivado 的 **Design Sources**，再把 [自检 Testbench](tb_apb_four_peripherals.sv) 加入 **Simulation Sources**。
 
-- [复用的单外设 RTL](../apb_npu_regs.sv)
+- [复用的单外设 RTL](../rtl/apb_npu_regs.sv)
 - [可参数化的译码与响应选择](apb_decoder_mux.sv)
 - [四外设封装](apb_four_peripherals.sv)
 
@@ -51,7 +51,7 @@
 已配置 Vivado 命令行时，也可以在本目录运行。WDB 由 XSim 生成，仓库提供已排序的布局。 [AMD 打开保存波形的说明](https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation/Opening-a-Previously-Saved-Simulation-Run)
 
 ```powershell
-xvlog -sv ../apb_npu_regs.sv apb_decoder_mux.sv apb_four_peripherals.sv tb_apb_four_peripherals.sv
+xvlog -sv ../rtl/apb_npu_regs.sv apb_decoder_mux.sv apb_four_peripherals.sv tb_apb_four_peripherals.sv
 xelab -debug typical -s apb_multi work.tb_apb_four_peripherals
 xsim apb_multi -tclbatch vivado/run.tcl -wdb vivado/apb_multi.wdb
 Set-Location vivado
@@ -82,4 +82,4 @@ xsim apb_multi.wdb -gui -view apb_multi.wcfg
 
 先预测把译码器的 `NUM_PERIPHERALS` 改成 3 后，访问 `0x2008` 和 `0x3008` 各会怎样。接着新建一个三外设封装，调整片选向量、端口数组和实例数量，复用同一份译码器与寄存器块。补一条自检，确认原来 D 的地址走本地错误响应。
 
-[返回第一周实验](../README.md)
+[返回第一周总览](../README.md)

@@ -8,7 +8,7 @@
 - [Vivado XSim 日志](results/xsim.log) · [Icarus Verilog 日志](results/iverilog.log)
 - [完整 VCD](waves/axi4lite.vcd) · [WaveJSON](waves/write-order-timing.json) · [Vivado 波形布局](vivado/axi4lite.wcfg)
 
-在 Vivado RTL 项目中，把 **axi4lite_npu_regs.sv** 加入 **Design Sources**，把 **tb_axi4lite_npu_regs.sv** 加入 **Simulation Sources**，并把 **tb_axi4lite_npu_regs** 设为仿真顶层。运行 **Run Behavioral Simulation**，点 **Run All** 后在控制台找 `PASS`。应能在 **Scopes** 看到 Testbench 和它下面的 `dut`。若波形一直是 `X/Z`，先对照 [APB 的仿真顶层排查](../week01-apb/README.md#用-vivado-xsim-看波形)。
+在 Vivado RTL 项目中，把 **axi4lite_npu_regs.sv** 加入 **Design Sources**，把 **tb_axi4lite_npu_regs.sv** 加入 **Simulation Sources**，并把 **tb_axi4lite_npu_regs** 设为仿真顶层。运行 **Run Behavioral Simulation**，点 **Run All** 后在控制台找 `PASS`。应能在 **Scopes** 看到 Testbench 和它下面的 `dut`。若波形一直是 `X/Z`，先对照 [APB 的仿真顶层排查](../week01-apb/single-peripheral/README.md#用-vivado-xsim-看波形)。
 
 也可以在已配置 Vivado 命令行环境的 Windows PowerShell 中，从本周目录运行。工作路径使用英文。
 
