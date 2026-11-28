@@ -1,0 +1,8 @@
+Icarus Verilog 12.0
+
+CASE: same-target A write/read, only A starts
+CASE: A CONFIG waits twice, then fast A-to-B-to-A routing with upstream PSEL held
+CASE: all four banks retain independent CONTROL, STATUS and CONFIG, with two CONFIG waits each
+CASE: subordinate errors forwarded, unmapped page and high alias complete with error
+CASE: idle and upstream PSEL=0 suppress selection, response and writes
+PASS: 22 APB transfers checked across four peripherals

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="apb_multi.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_apb_four_peripherals" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+   </zoom_setting>
+   <column_width_setting>
+   </column_width_setting>
+   <WVObjectSize size="18" />
+   <wvobject fp_name="/tb_apb_four_peripherals/pclk" type="logic">
+      <obj_property name="ElementShortName">pclk</obj_property>
+      <obj_property name="ObjectShortName">pclk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/presetn" type="logic">
+      <obj_property name="ElementShortName">presetn</obj_property>
+      <obj_property name="ObjectShortName">presetn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/psel" type="logic">
+      <obj_property name="ElementShortName">psel</obj_property>
+      <obj_property name="ObjectShortName">psel</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/penable" type="logic">
+      <obj_property name="ElementShortName">penable</obj_property>
+      <obj_property name="ObjectShortName">penable</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/pwrite" type="logic">
+      <obj_property name="ElementShortName">pwrite</obj_property>
+      <obj_property name="ObjectShortName">pwrite</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/paddr" type="array">
+      <obj_property name="ElementShortName">paddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">paddr[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/pwdata" type="array">
+      <obj_property name="ElementShortName">pwdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pwdata[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/dut/psel_targets" type="array">
+      <obj_property name="ElementShortName">psel_targets[3:0]</obj_property>
+      <obj_property name="ObjectShortName">psel_targets[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/dut/local_paddr" type="array">
+      <obj_property name="ElementShortName">local_paddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">local_paddr[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/dut/pready_targets" type="array">
+      <obj_property name="ElementShortName">pready_targets[3:0]</obj_property>
+      <obj_property name="ObjectShortName">pready_targets[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/dut/pslverr_targets" type="array">
+      <obj_property name="ElementShortName">pslverr_targets[3:0]</obj_property>
+      <obj_property name="ObjectShortName">pslverr_targets[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/pready" type="logic">
+      <obj_property name="ElementShortName">pready</obj_property>
+      <obj_property name="ObjectShortName">pready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/pslverr" type="logic">
+      <obj_property name="ElementShortName">pslverr</obj_property>
+      <obj_property name="ObjectShortName">pslverr</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/prdata" type="array">
+      <obj_property name="ElementShortName">prdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">prdata[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/busy_i" type="array">
+      <obj_property name="ElementShortName">busy_i[3:0]</obj_property>
+      <obj_property name="ObjectShortName">busy_i[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/enable_o" type="array">
+      <obj_property name="ElementShortName">enable_o[3:0]</obj_property>
+      <obj_property name="ObjectShortName">enable_o[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/start_o" type="array">
+      <obj_property name="ElementShortName">start_o[3:0]</obj_property>
+      <obj_property name="ObjectShortName">start_o[3:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_apb_four_peripherals/config_o" type="array">
+      <obj_property name="ElementShortName">config_o[3:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">config_o[3:0][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+</wave_config>
