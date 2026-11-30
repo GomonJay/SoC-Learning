@@ -8,7 +8,7 @@
 | [四外设](multi-peripheral/README.md) | 地址译码、独立片选、响应选择和跨外设连续访问 | `tb_apb_four_peripherals` |
 
 ```text
-week01-apb/
+apb3/
 ├── APB-SIGNALS.md        信号与协议理论
 ├── rtl/
 │   └── apb_npu_regs.sv   两套实验共用的寄存器块
@@ -16,7 +16,7 @@ week01-apb/
 └── multi-peripheral/     四外设的译码、封装、Testbench、仿真和波形
 ```
 
-下载或克隆时保留整个 `week01-apb` 目录。每个实验都有自己的 README 和运行步骤，编译时从 [rtl](rtl/) 取共用寄存器块。
+下载或克隆时保留整个 `apb3` 目录。每个实验都有自己的 README 和运行步骤，编译时从 [rtl](rtl/) 取共用寄存器块。
 
 ### APB4 和 APB5 什么时候学
 
@@ -30,4 +30,4 @@ week01-apb/
 
 在 Vivado 的 **Simulation Settings** 中设好上表对应的 Testbench 顶层，再运行 **Behavioral Simulation**。如果输入全是 `Z`、输出全是 `X`，先看 [单外设讲义的顶层排查](single-peripheral/README.md#用-vivado-xsim-看波形)。
 
-[返回 AMBA 学习计划](../MONTH01.md)
+[返回 AMBA 学习计划](../AMBA.md)

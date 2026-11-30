@@ -66,14 +66,14 @@ CPU 可以通过总线给 NPU 写配置、发启动命令、读状态。本实�
 
 本实验在 Vivado 2026.1 XSim 中通过了 12 笔自检。先将 [apb_npu_regs.sv](../rtl/apb_npu_regs.sv) 加入 Vivado RTL 项目的 **Design Sources**，将 `tb_apb_npu_regs.sv` 加入 **Simulation Sources**，把 `tb_apb_npu_regs` 设为仿真顶层。然后选择 **Run Simulation → Run Behavioral Simulation**，点击 **Run All**。右键需要观察的信号可加入波形窗口。 [AMD Vivado 仿真指南](https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation/Running-the-Vivado-Simulator) · [XSim 仿真结果](results/xsim.log)
 
-也可以在已配置 Vivado 命令行环境的 Windows PowerShell 中，从本实验目录运行以下命令。建议使用英文工作路径。最后两行打开生成的 WDB，并加载已排序的 [WCFG 波形布局](vivado/apb_week1.wcfg)。 [AMD 打开已保存波形的说明](https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation/Opening-a-Previously-Saved-Simulation-Run)
+也可以在已配置 Vivado 命令行环境的 Windows PowerShell 中，从本实验目录运行以下命令。建议使用英文工作路径。最后两行打开生成的 WDB，并加载已排序的 [WCFG 波形布局](vivado/apb_single.wcfg)。 [AMD 打开已保存波形的说明](https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation/Opening-a-Previously-Saved-Simulation-Run)
 
 ```powershell
 xvlog -sv ../rtl/apb_npu_regs.sv tb_apb_npu_regs.sv
-xelab -debug typical -s apb_week1 work.tb_apb_npu_regs
-xsim apb_week1 -tclbatch vivado/run.tcl -wdb vivado/apb_week1.wdb
+xelab -debug typical -s apb_single work.tb_apb_npu_regs
+xsim apb_single -tclbatch vivado/run.tcl -wdb vivado/apb_single.wdb
 Set-Location vivado
-xsim apb_week1.wdb -gui -view apb_week1.wcfg
+xsim apb_single.wdb -gui -view apb_single.wcfg
 ```
 
 第一次打开波形，点 **Zoom Fit**，再放大 40～60 ns。先看 `pclk`、`psel`、`penable` 和 `pready`。40～50 ns 是 Setup，50～60 ns 是 Access，55 ns 上升沿完成 `CONTROL` 写入。接着看 `pwdata=0x00000003` 和 55 ns 后的 `start_o` 脉冲。
@@ -116,4 +116,4 @@ PASS: 12 APB transfers checked
 
 仿真跑通后做一次修改练习。保留 `CONFIG` 写的 Setup 采样沿在 125 ns，把设计改成只等待一拍。写出每个上升沿采样到的 `PSEL/PENABLE/PREADY`，并预测 `config_o` 的更新时刻。将答案和仿真结果填入 [学习路线与进度](../../README.md)。
 
-[返回 APB3 学习总览](../README.md) · [返回 AMBA 学习计划](../../MONTH01.md)
+[返回 APB3 学习总览](../README.md) · [返回 AMBA 学习计划](../../AMBA.md)

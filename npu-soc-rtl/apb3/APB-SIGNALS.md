@@ -95,4 +95,4 @@ APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和�
 
 </details>
 
-[继续单外设实验](single-peripheral/README.md) · [查看 AMBA 学习计划](../MONTH01.md)
+[继续单外设实验](single-peripheral/README.md) · [查看 AMBA 学习计划](../AMBA.md)

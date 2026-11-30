@@ -3,7 +3,7 @@
    <wave_state>
    </wave_state>
    <db_ref_list>
-      <db_ref path="apb_week1.wdb" id="1">
+      <db_ref path="apb_single.wdb" id="1">
          <top_modules>
             <top_module name="tb_apb_npu_regs" />
          </top_modules>

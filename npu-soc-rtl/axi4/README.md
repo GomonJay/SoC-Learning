@@ -8,7 +8,7 @@
 - [Vivado XSim 日志](results/xsim.log) · [Icarus Verilog 日志](results/iverilog.log)
 - [完整 VCD](waves/axi4.vcd) · [WaveJSON](waves/read-burst-timing.json) · [Vivado 波形布局](vivado/axi4.wcfg)
 
-在 Vivado RTL 项目中，把 **axi4_read_burst.sv** 加入 **Design Sources**，把 **tb_axi4_read_burst.sv** 加入 **Simulation Sources**，并把 **tb_axi4_read_burst** 设为仿真顶层。运行 **Run Behavioral Simulation**，点 **Run All** 后在控制台找 `PASS`。应能在 **Scopes** 看到 Testbench 和它下面的 `dut`。若波形一直是 `X/Z`，先对照 [APB 的仿真顶层排查](../week01-apb/single-peripheral/README.md#用-vivado-xsim-看波形)。
+在 Vivado RTL 项目中，把 **axi4_read_burst.sv** 加入 **Design Sources**，把 **tb_axi4_read_burst.sv** 加入 **Simulation Sources**，并把 **tb_axi4_read_burst** 设为仿真顶层。运行 **Run Behavioral Simulation**，点 **Run All** 后在控制台找 `PASS`。应能在 **Scopes** 看到 Testbench 和它下面的 `dut`。若波形一直是 `X/Z`，先对照 [APB 的仿真顶层排查](../apb3/single-peripheral/README.md#用-vivado-xsim-看波形)。
 
 也可以在已配置 Vivado 命令行环境的 Windows PowerShell 中，从本实验目录运行。工作路径使用英文。
 
@@ -57,4 +57,4 @@ xsim axi4.wdb -gui -view axi4.wcfg
 
 如果想多练一项，可以给内存模型增加可重复的随机空拍和下游反压，并记录接收 4 拍共用了多少周期。
 
-[返回 AMBA 学习计划](../MONTH01.md)
+[返回 AMBA 学习计划](../AMBA.md)
