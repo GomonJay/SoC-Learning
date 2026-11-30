@@ -1,6 +1,6 @@
 # APB 信号入门｜先读协议，再看 RTL
 
-APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和状态寄存器。本周的场景是 CPU 经 APB 桥写 NPU 的 `CONTROL` 和 `CONFIG`，或读回 `STATUS`。仿真用 Testbench 扮演 APB 请求方，用 `apb_npu_regs` 扮演响应方。读完这一页时，你应当能解释每个端口、指出一次访问的完成沿，并说出有等待时哪些信号要保持。
+APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和状态寄存器。实验场景是 CPU 经 APB 桥写 NPU 的 `CONTROL` 和 `CONFIG`，或读回 `STATUS`。仿真用 Testbench 扮演 APB 请求方，用 `apb_npu_regs` 扮演响应方。读完这一页时，你应当能解释每个端口、指出一次访问的完成沿，并说出有等待时哪些信号要保持。
 
 ```text
                          PSELx, PENABLE, PADDR, PWRITE, PWDATA
@@ -95,4 +95,4 @@ APB（Advanced Peripheral Bus）常用来让 CPU 读写片上外设的控制和�
 
 </details>
 
-[继续单外设实验](single-peripheral/README.md) · [查看第一月计划](../MONTH01.md)
+[继续单外设实验](single-peripheral/README.md) · [查看 AMBA 学习计划](../MONTH01.md)

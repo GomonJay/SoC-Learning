@@ -1,4 +1,4 @@
-# 第 1 周 · APB3
+# APB3 学习总览
 
 先读 [APB 信号入门](APB-SIGNALS.md)，弄清楚信号方向、Setup、Access、等待周期和完成沿。然后按下面的顺序做实验。
 
@@ -20,9 +20,9 @@ week01-apb/
 
 ### APB4 和 APB5 什么时候学
 
-第一周先学 APB3。看波形时，先能指出哪一拍是 Setup、哪几拍在等待、哪个上升沿完成传输。APB4 和 APB5 的扩展功能按下面的顺序补。
+先学 APB3 的基本传输。看波形时，先能指出哪一拍是 Setup、哪几拍在等待、哪个上升沿完成传输。APB4 和 APB5 的扩展功能按下面的顺序补。
 
-- **APB4 的 `PSTRB` 优先补。** 32 位总线上，`PSTRB=4'b0001` 只写最低字节。先记住按字节写入的概念，第二周学 AXI4-Lite 的 `WSTRB` 时会动手验证。
+- **APB4 的 `PSTRB` 优先补。** 32 位总线上，`PSTRB=4'b0001` 只写最低字节。先记住按字节写入的概念，学习 AXI4-Lite 的 `WSTRB` 时会动手验证。
 - **APB4 的 `PPROT` 遇到权限需求时再学。** 它携带访问保护属性。涉及安全域、特权访问或互连权限检查时，再结合接口规格深入。
 - **APB5 等项目需要时再学。** 对接带低功耗唤醒、用户自定义属性或接口奇偶校验的 IP 时，再查相应信号和时序。
 
@@ -30,4 +30,4 @@ week01-apb/
 
 在 Vivado 的 **Simulation Settings** 中设好上表对应的 Testbench 顶层，再运行 **Behavioral Simulation**。如果输入全是 `Z`、输出全是 `X`，先看 [单外设讲义的顶层排查](single-peripheral/README.md#用-vivado-xsim-看波形)。
 
-[返回第一月计划](../MONTH01.md)
+[返回 AMBA 学习计划](../MONTH01.md)
