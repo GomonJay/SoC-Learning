@@ -82,4 +82,6 @@ xsim apb_multi.wdb -gui -view apb_multi.wcfg
 
 先预测把译码器的 `NUM_PERIPHERALS` 改成 3 后，访问 `0x2008` 和 `0x3008` 各会怎样。接着新建一个三外设封装，调整片选向量、端口数组和实例数量，复用同一份译码器与寄存器块。补一条自检，确认原来 D 的地址走本地错误响应。
 
+[继续学习 AXI4-Lite 转 APB3 桥接实验](../multi-peripheral-with-bridge/README.md)
+
 [返回 APB3 学习总览](../README.md)
