@@ -29,11 +29,12 @@ SoC-Learning/
     │   ├── results/
     │   ├── vivado/
     │   └── waves/
-    ├── ahb/                       AHB 家族、传输模式速查与经典 AHB/AHB5 练习
-    └── ahb-lite/                  AHB-Lite 寄存器外设和 Vivado 自检
-        ├── results/
-        ├── vivado/
-        └── waves/
+    ├── ahb/                       AHB 家族、经典 AHB 和传输模式速查
+    ├── ahb-lite/                  AHB-Lite 寄存器外设和 Vivado 自检
+    │   ├── results/
+    │   ├── vivado/
+    │   └── waves/
+    └── ahb5/                      AHB5 接口属性和访问练习
 ```
 
 ## 各实验目录怎么用
@@ -45,8 +46,9 @@ SoC-Learning/
 | [AXI4-Lite](npu-soc-rtl/axi4-lite/README.md) | 看 AW 与 W 分开到达、字节写掩码，以及 B/R 响应在反压下如何保持。 | `tb_axi4lite_npu_regs` |
 | [AXI4](npu-soc-rtl/axi4/README.md) | 看读突发的地址、拍计数、`RLAST` 和 4 KiB 边界。 | `tb_axi4_read_burst` |
 | [AXI4-Stream](npu-soc-rtl/axi4-stream/README.md) | 看缓冲如何在反压下保持数据、`TKEEP` 和 `TLAST`。 | `tb_axis_elastic_buffer` |
-| [AHB 家族](npu-soc-rtl/ahb/README.md) | 经典 AHB 的仲裁、AHB5 的属性和全部传输模式的时序练习。 | — |
+| [AHB 家族](npu-soc-rtl/ahb/README.md) | 经典 AHB 的仲裁与响应，以及传输模式的时序练习。 | — |
 | [AHB-Lite](npu-soc-rtl/ahb-lite/README.md) | 对照地址期、数据期、HREADY 等待和两拍 ERROR。 | `tb_ahb_lite_npu_regs` |
+| [AHB5](npu-soc-rtl/ahb5/README.md) | 查阅可选接口属性，练习独占访问和写字节掩码。 | — |
 
 APB 的两个实验共同引用 [`apb3/rtl/apb_npu_regs.sv`](npu-soc-rtl/apb3/rtl/apb_npu_regs.sv)。运行任一 APB 实验时，保留整个 `apb3/` 目录。读信号定义可以直接打开 [APB 信号入门](npu-soc-rtl/apb3/APB-SIGNALS.md)。
 

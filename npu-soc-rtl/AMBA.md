@@ -10,7 +10,7 @@
 | 4 | [AXI4-Stream](axi4-stream/README.md) | DMA 输出接到 NPU 算子输入 | 在包尾反压下验证数据、字节使能和包尾标记，测量连续吞吐 |
 | 5 | [经典 AHB（AMBA 2）](ahb/AMBA2-AHB.md) | CPU 和 DMA 竞争共享总线 | 画出授权交接、RETRY 与 SPLIT 的重新仲裁 |
 | 6 | [AHB-Lite](ahb-lite/README.md) | CPU 以流水方式访问 NPU 寄存器 | 验证地址期和数据期重叠、CONFIG 两拍等待和两拍 ERROR |
-| 7 | [AHB5（AMBA 5）](ahb/AHB5.md) | CPU 通过带属性的接口访问共享存储和外设 | 计算写掩码，画独占成功与冲突，并核对接口属性 |
+| 7 | [AHB5（AMBA 5）](ahb5/README.md) | CPU 通过带属性的接口访问共享存储和外设 | 计算写掩码，画独占成功与冲突，并核对接口属性 |
 
 ## Vivado 实验流程
 
@@ -38,6 +38,6 @@
 | AXI4-Stream | [XSim 课程基准](axi4-stream/results/xsim.log) | 待记录 | 待开始 |
 | 经典 AHB（AMBA 2） | [仲裁与响应练习](ahb/AMBA2-AHB.md#时序练习) | 待记录 | 待开始 |
 | AHB-Lite | [XSim 课程基准](ahb-lite/results/xsim.log) | 待记录 | 待开始 |
-| AHB5 | [属性和访问练习](ahb/AHB5.md#练习) | 待记录 | 待开始 |
+| AHB5 | [属性和访问练习](ahb5/README.md#练习) | 待记录 | 待开始 |
 
 [返回学习路线与总进度](README.md)

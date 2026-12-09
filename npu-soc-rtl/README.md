@@ -23,7 +23,7 @@
 | [AXI4-Stream](axi4-stream/README.md) | 待开始 |
 | [经典 AHB（AMBA 2）](ahb/AMBA2-AHB.md) | 待开始 |
 | [AHB-Lite](ahb-lite/README.md) | 待开始 |
-| [AHB5（AMBA 5）](ahb/AHB5.md) | 待开始 |
+| [AHB5（AMBA 5）](ahb5/README.md) | 待开始 |
 
 ### APB3 验收记录
 

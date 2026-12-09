@@ -1,6 +1,6 @@
 # AHB-Lite · NPU 寄存器外设
 
-[AHB 家族学习路线](../ahb/README.md) · [传输和突发模式速查](../ahb/TRANSFER-MODES.md) · [下一项 AHB5](../ahb/AHB5.md)
+[AHB 家族学习路线](../ahb/README.md) · [传输和突发模式速查](../ahb/TRANSFER-MODES.md) · [下一项 AHB5](../ahb5/README.md)
 
 用熟悉的 `CONTROL`、`STATUS`、`CONFIG` 寄存器练习 AHB-Lite。这个实验采用一个主设备和一个外设，支持 32 位对齐的单拍访问。先看地址期和数据期怎么重叠，再看等待和错误如何延长数据期。 [Arm AMBA 3 AHB-Lite 规范](https://documentation-service.arm.com/static/64258237314e245d086bc8c6)
 
