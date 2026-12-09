@@ -17,6 +17,10 @@ SoC-Learning/
     │       ├── results/
     │       ├── vivado/
     │       └── waves/
+    ├── ahb-lite/                  地址期与数据期重叠的 NPU 寄存器外设
+    │   ├── results/
+    │   ├── vivado/
+    │   └── waves/
     ├── axi4-lite/                 NPU 控制寄存器的 AXI4-Lite 接口
     │   ├── results/
     │   ├── vivado/
@@ -37,6 +41,7 @@ SoC-Learning/
 | --- | --- | --- |
 | [APB3 单外设](npu-soc-rtl/apb3/single-peripheral/README.md) | 从 Setup 追到 Access 完成沿，观察寄存器写入、等待和错误响应。 | `tb_apb_npu_regs` |
 | [APB3 四外设](npu-soc-rtl/apb3/multi-peripheral/README.md) | 从全局地址找到本地偏移和独立片选，再追踪选中外设的读数据、就绪和错误响应。 | `tb_apb_four_peripherals` |
+| [AHB-Lite](npu-soc-rtl/ahb-lite/README.md) | 对照地址期、数据期、HREADY 等待和两拍 ERROR。 | `tb_ahb_lite_npu_regs` |
 | [AXI4-Lite](npu-soc-rtl/axi4-lite/README.md) | 看 AW 与 W 分开到达、字节写掩码，以及 B/R 响应在反压下如何保持。 | `tb_axi4lite_npu_regs` |
 | [AXI4](npu-soc-rtl/axi4/README.md) | 看读突发的地址、拍计数、`RLAST` 和 4 KiB 边界。 | `tb_axi4_read_burst` |
 | [AXI4-Stream](npu-soc-rtl/axi4-stream/README.md) | 看缓冲如何在反压下保持数据、`TKEEP` 和 `TLAST`。 | `tb_axis_elastic_buffer` |
@@ -47,7 +52,7 @@ APB 的两个实验共同引用 [`apb3/rtl/apb_npu_regs.sv`](npu-soc-rtl/apb3/rt
 
 | 子目录 | 内容 | 什么时候打开 |
 | --- | --- | --- |
-| `results/` | 已验证的 XSim 和 Icarus Verilog 基准日志。 | 跑完自检后，对照自己的输出和 `PASS` 结果。 |
+| `results/` | 已验证的 XSim 或 Icarus Verilog 基准日志。 | 跑完自检后，对照自己的输出和 `PASS` 结果。 |
 | `vivado/` | `run.tcl` 是 XSim 批处理脚本，`.wcfg` 保存波形中的信号、顺序和显示格式。 | 用命令行运行 XSim 或恢复波形布局时。Vivado 的 `.wdb` 波形数据库由仿真生成。 |
 | `waves/` | 仿真导出的 `.vcd`，以及示例时序图的 `.svg` 和 WaveJSON `.json`。 | 读讲义时看 SVG；想逐沿查看真实信号时打开 VCD；编辑图时用 WaveJSON。 |
 

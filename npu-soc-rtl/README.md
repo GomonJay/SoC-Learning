@@ -4,7 +4,7 @@
 
 | 模块 | 学习重点 | 实战产出 |
 | --- | --- | --- |
-| 1 | AMBA 总线与接口（APB3、AXI4-Lite、AXI4、AXI4-Stream） | NPU 寄存器块、AXI4-Lite CSR 接口、AXI4 burst 波形与 TB、流接口反压练习 |
+| 1 | AMBA 总线与接口（APB3、AHB-Lite、AXI4-Lite、AXI4、AXI4-Stream） | NPU 寄存器块、AHB-Lite 流水访问、AXI4-Lite CSR 接口、AXI4 burst 波形与 TB、流接口反压练习 |
 | 2 | SRAM、同步 FIFO、双口存储、缓冲与吞吐 | SRAM 行为模型、参数化 FIFO 及满空边界测试 |
 | 3 | CDC、复位释放、单比特同步、握手和异步 FIFO | 脉冲跨域握手、异步 FIFO 及独立时钟 TB |
 | 4 | 流水线、反压、时序约束、setup / hold | 多级 ready/valid 流水线与关键路径分析 |
@@ -18,6 +18,7 @@
 | 学习主题 | 状态 |
 | --- | --- |
 | [APB3 与 NPU 寄存器块](apb3/README.md) | 已开课，待实操与验收 |
+| [AHB-Lite](ahb-lite/README.md) | 待开始 |
 | [AXI4-Lite](axi4-lite/README.md) | 待开始 |
 | [AXI4](axi4/README.md) | 待开始 |
 | [AXI4-Stream](axi4-stream/README.md) | 待开始 |

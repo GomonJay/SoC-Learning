@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="vivado/ahb_lite.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_ahb_lite_npu_regs" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+   </zoom_setting>
+   <column_width_setting>
+   </column_width_setting>
+   <WVObjectSize size="20" />
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hclk" type="logic">
+      <obj_property name="ElementShortName">hclk</obj_property>
+      <obj_property name="ObjectShortName">hclk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hresetn" type="logic">
+      <obj_property name="ElementShortName">hresetn</obj_property>
+      <obj_property name="ObjectShortName">hresetn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hsel" type="logic">
+      <obj_property name="ElementShortName">hsel</obj_property>
+      <obj_property name="ObjectShortName">hsel</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/htrans" type="array">
+      <obj_property name="ElementShortName">htrans[1:0]</obj_property>
+      <obj_property name="ObjectShortName">htrans[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/haddr" type="array">
+      <obj_property name="ElementShortName">haddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">haddr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hwrite" type="logic">
+      <obj_property name="ElementShortName">hwrite</obj_property>
+      <obj_property name="ObjectShortName">hwrite</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hsize" type="array">
+      <obj_property name="ElementShortName">hsize[2:0]</obj_property>
+      <obj_property name="ObjectShortName">hsize[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hburst" type="array">
+      <obj_property name="ElementShortName">hburst[2:0]</obj_property>
+      <obj_property name="ObjectShortName">hburst[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hwdata" type="array">
+      <obj_property name="ElementShortName">hwdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">hwdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hrdata" type="array">
+      <obj_property name="ElementShortName">hrdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">hrdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hready" type="logic">
+      <obj_property name="ElementShortName">hready</obj_property>
+      <obj_property name="ObjectShortName">hready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hreadyout" type="logic">
+      <obj_property name="ElementShortName">hreadyout</obj_property>
+      <obj_property name="ObjectShortName">hreadyout</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/hresp" type="logic">
+      <obj_property name="ElementShortName">hresp</obj_property>
+      <obj_property name="ObjectShortName">hresp</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/busy_i" type="logic">
+      <obj_property name="ElementShortName">busy_i</obj_property>
+      <obj_property name="ObjectShortName">busy_i</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/enable_o" type="logic">
+      <obj_property name="ElementShortName">enable_o</obj_property>
+      <obj_property name="ObjectShortName">enable_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/start_o" type="logic">
+      <obj_property name="ElementShortName">start_o</obj_property>
+      <obj_property name="ObjectShortName">start_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/config_o" type="array">
+      <obj_property name="ElementShortName">config_o[31:0]</obj_property>
+      <obj_property name="ObjectShortName">config_o[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/dut/data_addr" type="array">
+      <obj_property name="ElementShortName">data_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">data_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/dut/data_write" type="logic">
+      <obj_property name="ElementShortName">data_write</obj_property>
+      <obj_property name="ObjectShortName">data_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_ahb_lite_npu_regs/dut/waits_left" type="array">
+      <obj_property name="ElementShortName">waits_left[1:0]</obj_property>
+      <obj_property name="ObjectShortName">waits_left[1:0]</obj_property>
+   </wvobject>
+</wave_config>

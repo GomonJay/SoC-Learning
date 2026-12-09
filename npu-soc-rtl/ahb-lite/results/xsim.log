@@ -1,0 +1,12 @@
+# Vivado XSim 2026.1
+TRACE: CONTROL address accepted at 25 ns
+TRACE: CONTROL write completes and STATUS address is accepted at 35 ns
+CASE: reset, pipelined CONTROL write and STATUS/CONTROL reads, one-cycle start
+TRACE: CONFIG data wait with STATUS address held at 95 ns
+TRACE: CONFIG data wait with STATUS address held at 105 ns
+TRACE: CONFIG write completes and STATUS address is accepted at 115 ns
+CASE: CONFIG reads and writes wait twice and release the next address
+TRACE: STATUS write ERROR first beat at 185 ns
+TRACE: STATUS write ERROR final beat, next address canceled at 195 ns
+CASE: two-cycle errors, canceled follow-up, recovery and unsupported requests
+PASS: 14 AHB-Lite transfers checked (6 two-cycle errors)

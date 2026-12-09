@@ -1,0 +1,11 @@
+/.Xil/
+/xsim.dir/
+/xvlog.log
+/xvlog.pb
+/xelab.log
+/xelab.pb
+/xsim.log
+/xsim.jou
+/*backup.log
+/*backup.jou
+/vivado/ahb_lite.wdb
