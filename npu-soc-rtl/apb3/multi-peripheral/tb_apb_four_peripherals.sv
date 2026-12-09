@@ -1,6 +1,8 @@
 `timescale 1ns/1ps
 
+// 驱动上游 APB，自检片选、响应和四个外设的独立状态。
 module tb_apb_four_peripherals;
+    // 四路片选和全局地址。各窗口内的三个寄存器使用相同偏移。
     localparam logic [3:0] A = 4'b0001, B = 4'b0010, C = 4'b0100, D = 4'b1000;
     localparam logic [3:0] NONE = 4'b0000;
     localparam logic [31:0] A_CONTROL = 32'h0000, A_STATUS = 32'h0004, A_CONFIG = 32'h0008;
@@ -19,6 +21,7 @@ module tb_apb_four_peripherals;
     logic [3:0] enable_o, start_o;
     logic [3:0][31:0] config_o;
 
+    // 记录每路使能和配置的期望值，供后续传输逐笔核对。
     logic [3:0] expected_enable = '0;
     logic [3:0][31:0] expected_config = '0;
     int transfers_completed = 0;
@@ -27,11 +30,13 @@ module tb_apb_four_peripherals;
 
     always #5 pclk = ~pclk;
 
+    // 只在 Access 完成的上升沿统计一笔传输。
     always @(posedge pclk) begin
         if (presetn && psel && penable && pready)
             transfers_completed++;
     end
 
+    // 核对片选，命中外设时也核对传给它的窗口内偏移。
     task automatic check_route(input logic [3:0] expected_sel);
         if (dut.psel_targets !== expected_sel)
             $fatal(1, "t=%0t address=%08h selects=%b expected=%b",
@@ -41,7 +46,7 @@ module tb_apb_four_peripherals;
                    $time, paddr, dut.local_paddr);
     endtask
 
-    // Check sequential outputs after the sampling edge and its nonblocking updates.
+    // 在时钟沿的非阻塞赋值生效后，检查四路寄存器状态和启动脉冲。
     task automatic check_state(input logic [3:0] expected_start);
         if ({enable_o, start_o, config_o} !== {expected_enable, expected_start, expected_config})
             $fatal(1, "t=%0t address=%08h state enable=%b start=%b config=%032h expected=%b/%b/%032h",
@@ -49,6 +54,7 @@ module tb_apb_four_peripherals;
                    expected_enable, expected_start, expected_config);
     endtask
 
+    // 驱动一笔 APB 传输，分别检查 Setup、Access 等待拍和完成拍。
     task automatic transfer(
         input logic [31:0] addr,
         input logic        write_access,
@@ -60,8 +66,8 @@ module tb_apb_four_peripherals;
     );
         logic [3:0] expected_start;
 
-        // Keep the upstream PSEL asserted across successive transfers.
         @(negedge pclk);
+        // 在下降沿准备 Setup。连续两笔传输之间，上游 PSEL 保持为 1。
         psel    = 1'b1;
         penable = 1'b0;
         paddr   = addr;
@@ -77,6 +83,7 @@ module tb_apb_four_peripherals;
 
         @(negedge pclk);
         penable = 1'b1;
+        // 等待期间片选保持，PREADY 和 PSLVERR 应为 0。
         repeat (expected_waits) begin
             @(posedge pclk);
             check_route(expected_sel);
@@ -88,6 +95,7 @@ module tb_apb_four_peripherals;
 
         @(posedge pclk);
         check_route(expected_sel);
+        // 在完成沿采样就绪、错误和需要校验的读数据。
         if ({pready, pslverr} !== {1'b1, expected_error})
             $fatal(1, "t=%0t address=%08h got PREADY/PSLVERR=%b%b expected=1%b",
                    $time, addr, pready, pslverr, expected_error);
@@ -98,6 +106,7 @@ module tb_apb_four_peripherals;
         end
 
         expected_start = 4'b0;
+        // 合法写只更新选中外设的期望状态，随后核对实际输出。
         if (write_access && !expected_error) begin
             for (int i = 0; i < 4; i++) begin
                 if (expected_sel[i]) begin
@@ -162,7 +171,7 @@ module tb_apb_four_peripherals;
         pwrite = 1'b1;
         pwdata = 32'h3;
 
-        // Keep PENABLE high through this edge to exercise local deselection.
+        // PENABLE 仍为 1，此处检查 PSEL=0 能否取消所有下游片选。
         @(posedge pclk);
         check_route(NONE);
         if ({pready, pslverr, prdata} !== 34'b0)
