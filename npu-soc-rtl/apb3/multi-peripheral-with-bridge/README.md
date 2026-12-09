@@ -22,6 +22,8 @@ apb_four_peripherals     地址译码和响应选择
 2. [axi_lite_to_apb3.sv](axi_lite_to_apb3.sv) 分别保存 AW 地址和 W 数据，凑齐后发起 APB 写。读请求使用 AR 地址。未凑齐的写可以留在缓冲里，桥先处理读请求。
 3. [apb_decoder_mux.sv](../multi-peripheral/apb_decoder_mux.sv) 对 APB 地址做译码。例如全局地址 `0x3008` 选中 D，D 收到本地地址 `0x08`，访问自己的 CONFIG。
 
+`PADDR[31:12]` 用来选外设，`PADDR[11:0]` 用来选该外设内的寄存器。也可以在每个外设里比较全局地址。本实验集中生成片选，因此 A 到 D 都能把 `0x08` 当作 CONFIG，并共用一份寄存器 RTL。返回的 `PRDATA/PREADY/PSLVERR` 也用同一个片选来选择。
+
 ## 一笔写怎样经过桥
 
 用全字写访问 D 的 CONFIG 时，可以在波形中按下面的顺序追踪。同一拍的信号值以时钟上升沿采样到的值为准。
@@ -66,3 +68,5 @@ xvlog -sv ../rtl/apb_npu_regs.sv ../multi-peripheral/apb_decoder_mux.sv ../multi
 xelab -debug typical -s apb_bridge work.tb_axi_lite_apb_four_peripherals
 xsim apb_bridge -runall
 ```
+
+通过时控制台显示 `PASS: 9 AXI writes, 9 AXI reads, 14 downstream APB transfers`。其中四笔访问由桥直接回应。
