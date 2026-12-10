@@ -63,4 +63,6 @@ xsim axi4lite.wdb -gui -view axi4lite.wcfg
 
 如果想多练一项，可以加入同时读写同一偏移的用例，确认本实验定义的读旧值语义，并说明这个约定属于寄存器块。
 
+做完 AW/W 分开握手和 B 响应反压后，用桥接版本把它连回熟悉的 APB3。完成这条控制路径后，进入 AXI4-Stream 的一拍缓冲。 [桥接实验](../apb3/multi-peripheral-with-bridge/README.md) · [AXI4-Stream 实验](../axi4-stream/README.md)
+
 [返回 AMBA 学习计划](../AMBA.md)

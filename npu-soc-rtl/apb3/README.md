@@ -1,22 +1,28 @@
 # APB3 学习总览
 
-先读 [APB 信号入门](APB-SIGNALS.md)，弄清楚信号方向、Setup、Access、等待周期和完成沿。然后按下面的顺序做实验。
+先读 [APB 信号入门](APB-SIGNALS.md)，弄清楚信号方向、Setup、Access、等待周期和完成沿。先看单外设，再跑四外设波形。学完 AXI4-Lite 后再回来看桥接。 [AXI4-Lite 实验](../axi4-lite/README.md)
 
 | 实验 | 学习重点 | 仿真顶层 |
 | --- | --- | --- |
 | [单外设](single-peripheral/README.md) | 读写 CONTROL、STATUS、CONFIG，观察等待周期和错误响应 | `tb_apb_npu_regs` |
 | [四外设](multi-peripheral/README.md) | 地址译码、独立片选、响应选择和跨外设连续访问 | `tb_apb_four_peripherals` |
+| [四外设桥接](multi-peripheral-with-bridge/README.md) | 对照 AXI4-Lite 握手、APB 等待和响应返回 | `tb_axi_lite_apb_four_peripherals` |
 
 ```text
 apb3/
 ├── APB-SIGNALS.md        信号与协议理论
 ├── rtl/
-│   └── apb_npu_regs.sv   两套实验共用的寄存器块
+│   └── apb_npu_regs.sv   各实验共用的寄存器块
 ├── single-peripheral/    单外设讲义、Testbench、仿真和波形
-└── multi-peripheral/     四外设的译码、封装、Testbench、仿真和波形
+├── multi-peripheral/     四外设的译码、封装、Testbench、仿真和波形
+└── multi-peripheral-with-bridge/  AXI4-Lite 转 APB3 桥接与四外设联调
 ```
 
 下载或克隆时保留整个 `apb3` 目录。每个实验都有自己的 README 和运行步骤，编译时从 [rtl](rtl/) 取共用寄存器块。
+
+## 单外设之后
+
+在 95–115 ns 的波形上找出 A 的 `CONFIG` 写完成沿和 B 的 `STATUS` 读。说明为什么上游 `PSEL` 可以一直为 1，以及返回数据、就绪和错误来自哪一路。 [四外设实测波形](multi-peripheral/README.md#4-对照实测波形)
 
 ### APB4 和 APB5 什么时候学
 

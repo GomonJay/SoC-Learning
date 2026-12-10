@@ -31,4 +31,4 @@
 2. 假设 CPU 优先级高于 DMA，两者都持续请求。分别画 CPU 收到 RETRY 和 SPLIT 的轨迹。预期在 RETRY 路径继续按原优先级仲裁，在 SPLIT 路径让 DMA 有机会先运行，CPU 收到解屏蔽通知后再参与仲裁。
 3. 把第 1 题改成 CPU 发起锁定序列。标注 DMA 何时可以重新取得总线，以及哪些写数据仍属于锁定序列。
 
-[返回 AHB 家族](README.md) · [下一项 AHB-Lite 仿真](../ahb-lite/README.md)
+[返回 AHB 家族](README.md) · [回顾 AHB-Lite 仿真](../ahb-lite/README.md)

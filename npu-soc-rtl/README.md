@@ -4,7 +4,7 @@
 
 | 模块 | 学习重点 | 实战产出 |
 | --- | --- | --- |
-| 1 | AMBA 总线与接口（APB3、AXI4-Lite、AXI4、AXI4-Stream、AHB 家族） | NPU 寄存器块、AXI4-Lite CSR、AXI4 突发、流接口反压、AHB 流水与总线属性练习 |
+| 1 | AMBA 总线与接口 | APB3 寄存器与译码、AXI4-Lite 控制与桥接、AXI4-Stream 缓冲、AXI4 读突发、AHB 流水与接口属性 |
 | 2 | SRAM、同步 FIFO、双口存储、缓冲与吞吐 | SRAM 行为模型、参数化 FIFO 及满空边界测试 |
 | 3 | CDC、复位释放、单比特同步、握手和异步 FIFO | 脉冲跨域握手、异步 FIFO 及独立时钟 TB |
 | 4 | 流水线、反压、时序约束、setup / hold | 多级 ready/valid 流水线与关键路径分析 |
@@ -13,17 +13,21 @@
 
 ## AMBA 模块进度
 
-[AMBA 学习计划](AMBA.md)包含学习顺序、Vivado 实验和验收清单。
+下一项是四外设波形复盘。先看 A 的 `CONFIG` 写怎样结束，再看 B 的 `STATUS` 读怎样启动。 [打开四外设波形练习](apb3/multi-peripheral/README.md#4-对照实测波形)
+
+[AMBA 学习计划](AMBA.md)包含控制路径、数据路径、Vivado 实验和验收清单。
 
 | 学习主题 | 状态 |
 | --- | --- |
-| [APB3 与 NPU 寄存器块](apb3/README.md) | 已开课，待实操与验收 |
+| [APB3 单外设](apb3/single-peripheral/README.md) | 已学习 |
+| [APB3 四外设](apb3/multi-peripheral/README.md) | 下一项 |
 | [AXI4-Lite](axi4-lite/README.md) | 待开始 |
-| [AXI4](axi4/README.md) | 待开始 |
-| [AXI4-Stream](axi4-stream/README.md) | 待开始 |
-| [经典 AHB（AMBA 2）](ahb/AMBA2-AHB.md) | 待开始 |
+| [AXI4-Lite 转 APB3 桥](apb3/multi-peripheral-with-bridge/README.md) | 待开始 |
+| [AXI4-Stream 与一拍弹性缓冲](axi4-stream/README.md) | 待开始 |
+| [AXI4 读突发](axi4/README.md) | 待开始 |
 | [AHB-Lite](ahb-lite/README.md) | 待开始 |
 | [AHB5（AMBA 5）](ahb5/README.md) | 待开始 |
+| [经典 AHB（AMBA 2）](ahb/AMBA2-AHB.md) | 待开始 |
 
 ### APB3 验收记录
 
@@ -38,4 +42,4 @@
 - [ ] 将 `CONFIG` 等待周期从 2 改成 1，预测完成沿并修改 TB 预期值，保留一次通过的运行记录。
 - [ ] 能解释同一外设背靠背访问与 `PSLVERR` 的采样条件。
 
-可以接着记录完成的检查项、仿真输出和卡点。AXI4-Lite 复用同一份 CSR 寄存器表，重点看 `AW` 和 `W` 为什么可以在不同周期到达，以及如何保证一次写只有一次副作用。
+单外设已学习。独立复写、自检输出和波形说明可以逐项补到上面的验收记录。跑完四外设波形后，用 AXI4-Lite 复用熟悉的 CSR 语义，重点看 `AW` 和 `W` 如何分开到达，以及如何保证一次写只更新一次寄存器。

@@ -70,3 +70,5 @@ xsim apb_bridge -runall
 ```
 
 通过时控制台显示 `PASS: 9 AXI writes, 9 AXI reads, 14 downstream APB transfers`。其中四笔访问由桥直接回应。
+
+完成控制路径后，接着用 AXI4-Stream 的一拍弹性缓冲练习数据握手和反压。 [下一项 AXI4-Stream 实验](../../axi4-stream/README.md)

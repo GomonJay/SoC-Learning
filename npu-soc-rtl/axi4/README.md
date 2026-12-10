@@ -57,4 +57,6 @@ xsim axi4.wdb -gui -view axi4.wcfg
 
 如果想多练一项，可以给内存模型增加可重复的随机空拍和下游反压，并记录接收 4 拍共用了多少周期。
 
+读突发验收后，进入 AHB 家族专题。先跑 AHB-Lite 的单外设仿真，再学习 AHB5 和经典 AHB。 [下一项 AHB 家族](../ahb/README.md)
+
 [返回 AMBA 学习计划](../AMBA.md)
