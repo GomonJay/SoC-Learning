@@ -11,9 +11,13 @@
 | 5 | DMA 搬运、AXI burst、地址边界、流与存储的连接 | 简化 DMA 数据通路与缓冲，测量有效带宽 |
 | 6 | NPU / SoC 小型集成和设计评审 | CSR 控制、DMA、FIFO、流水线算子组成的小子系统，交付地址表、时序图和回归结果 |
 
+## 当前学习 · BenEaterSV
+
+先看 `LDA`、`ADD` 和 `OUT`，对照 Vivado 波形定位取指和结果写回。 [BenEaterSV 中文讲义](cpu/beneatersv/VIVADO.md)
+
 ## AMBA 模块进度
 
-下一项是四外设波形复盘。先看 A 的 `CONFIG` 写怎样结束，再看 B 的 `STATUS` 读怎样启动。 [打开四外设波形练习](apb3/multi-peripheral/README.md#4-对照实测波形)
+回到 AMBA 时，下一项是四外设波形复盘。先看 A 的 `CONFIG` 写怎样结束，再看 B 的 `STATUS` 读怎样启动。 [打开四外设波形练习](apb3/multi-peripheral/README.md#4-对照实测波形)
 
 [AMBA 学习计划](AMBA.md)包含控制路径、数据路径、Vivado 实验和验收清单。
 

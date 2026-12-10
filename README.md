@@ -1,6 +1,8 @@
 # SoC-Learning
 
-APB3 单外设已学习。下一项是在 Vivado 复盘四外设的跨外设连续访问，接着学 AXI4-Lite。 [打开四外设波形练习](npu-soc-rtl/apb3/multi-peripheral/README.md#4-对照实测波形)
+当前先学 **BenEaterSV**，用 `LDA → ADD → OUT` 跟一遍取指、执行和输出。 [打开 CPU 中文讲义与 Vivado 步骤](npu-soc-rtl/cpu/beneatersv/VIVADO.md)
+
+APB3 单外设已学习。完成 CPU 入门后，从四外设波形练习继续。 [打开四外设波形练习](npu-soc-rtl/apb3/multi-peripheral/README.md#4-对照实测波形)
 
 ## 学习入口
 

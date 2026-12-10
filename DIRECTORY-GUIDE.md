@@ -35,13 +35,22 @@ SoC-Learning/
     │   ├── results/
     │   ├── vivado/
     │   └── waves/
-    └── ahb5/                      AHB5 接口属性和访问练习
+    ├── ahb5/                      AHB5 接口属性和访问练习
+    └── cpu/                       CPU 入门实验
+        └── beneatersv/            SAP-1 CPU、Vivado 讲义与上游许可
+            ├── rtl/               CPU 核、存储和顶层
+            ├── isim/              SystemVerilog Testbench
+            ├── vsim/              Verilator 仿真
+            ├── icebreaker/        iCEBreaker 板级工程
+            ├── upduino/           UPduino 板级工程
+            └── pics/              上游波形与板卡图片
 ```
 
 ## 各实验目录怎么用
 
 | 目录入口 | 读代码时关注什么 | Vivado 仿真顶层 |
 | --- | --- | --- |
+| [BenEaterSV](npu-soc-rtl/cpu/beneatersv/VIVADO.md) | 看 `PC`、`IR` 和累加器怎样随指令推进。 | `cpu_tb` |
 | [APB3 单外设](npu-soc-rtl/apb3/single-peripheral/README.md) | 从 Setup 追到 Access 完成沿，观察寄存器写入、等待和错误响应。 | `tb_apb_npu_regs` |
 | [APB3 四外设](npu-soc-rtl/apb3/multi-peripheral/README.md) | 从全局地址找到本地偏移和独立片选，再追踪选中外设的读数据、就绪和错误响应。 | `tb_apb_four_peripherals` |
 | [AXI4-Lite](npu-soc-rtl/axi4-lite/README.md) | 看 AW 与 W 分开到达、字节写掩码，以及 B/R 响应在反压下如何保持。 | `tb_axi4lite_npu_regs` |
